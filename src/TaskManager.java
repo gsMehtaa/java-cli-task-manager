@@ -14,14 +14,13 @@ Task Manager: Base Version (v1)
 
 
 public  class TaskManager{
+
+   static boolean running = true;
     static Scanner scanner = new Scanner(System.in);
     static ArrayList<String> savedTasks = new ArrayList<>();
-
     static String userInput;
     static  String taskName;
-
     static String taskDate;
-  static String tasks = (taskName + " - " + taskDate);
 
     public  static void showMenu(){
         System.out.println("TASK MANAGER - MANAGE YOUR DAILY LIFE");
@@ -34,8 +33,14 @@ public  class TaskManager{
         System.out.println("Choose an Option:");
     }
     public static void userChoice(){
+        int choice = 0;
         userInput = scanner.nextLine();
-        int choice = Integer.parseInt(userInput);
+        try{
+            choice = Integer.parseInt(userInput);
+        }
+        catch (NumberFormatException e){
+            System.out.println("Invalid input. Please enter a Number");
+        }
 
        if (choice == 1){
            addTask();
@@ -48,9 +53,10 @@ public  class TaskManager{
        }
        else if (choice == 4) {
             Exit();
+            running = false;
        }
-    }
 
+    }
     public static void addTask(){      //add a task to the list of tasks
 
         System.out.println("Name of Task: ");
@@ -58,6 +64,8 @@ public  class TaskManager{
 
         System.out.println("For What Day: ");
         taskDate = scanner.nextLine();
+
+        String tasks = (taskName + " - " + taskDate);
 
         System.out.println("Your Task "+ taskName + " is set for " + taskDate + " (Saved) ");
         savedTasks.add(tasks);
@@ -72,6 +80,7 @@ public  class TaskManager{
         }
         else if (choice ==2){
             System.exit(0);
+            running = false;
         }
 
 
@@ -97,13 +106,17 @@ public  class TaskManager{
         userChoice();
 
     }
-
     public static void Exit(){
         System.exit(0);
     }
+
     public static void main(String[] args){
-        showMenu();
-        userChoice();
+
+       while(running = true){
+           showMenu();
+           userChoice();
+       }
+
 
     }
 
