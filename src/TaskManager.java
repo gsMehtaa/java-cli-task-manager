@@ -89,12 +89,29 @@ public  class TaskManager{
 
     public static void removeTask(){   //remove a task from the list
 
+        if (savedTasks.size() > 0){
+            for(int i=0;  i < savedTasks.size(); i++) {
+                System.out.println((i + 1) + ". " + savedTasks.get(i));
+            }
+        }
+        else{
+            System.out.println("You have no pending tasks.");
+        }
+
     }
 
     public static void viewTask(){     // view all pending tasks
 
         System.out.println("Your Saved Tasks: ");
-        System.out.println(savedTasks);
+        if (savedTasks.size() > 0){
+            for(int i=0;  i < savedTasks.size(); i++){
+                System.out.println((i+1) + ". " + savedTasks.get(i));
+            }
+        }
+       else{
+            System.out.println("You have no saved Tasks");
+        }
+
 
         System.out.println();
         System.out.println("Anything Else?");
