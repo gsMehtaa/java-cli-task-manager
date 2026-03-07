@@ -22,6 +22,7 @@ public  class TaskManager{
     static  String taskName;
     static String taskDate;
 
+
     public  static void showMenu(){
         System.out.println("TASK MANAGER - MANAGE YOUR DAILY LIFE");
         System.out.println("-------------------------------------");
@@ -89,16 +90,35 @@ public  class TaskManager{
 
     public static void removeTask(){   //remove a task from the list
 
-        if (savedTasks.size() > 0){
-            for(int i=0;  i < savedTasks.size(); i++) {
-                System.out.println((i + 1) + ". " + savedTasks.get(i));
+            if (savedTasks.size() > 0){
+                System.out.println();
+                System.out.println("Which task would you like to remove? Pick the number of the Task!");
+
+                for(int i = 0; i < savedTasks.size(); i++) {
+                    System.out.println((i + 1) + ". " + savedTasks.get(i));
+                }
+
+                userInput = scanner.nextLine();
+                int choice = Integer.parseInt(userInput);
+
+                int index = choice - 1;
+
+                if(index >= 0 && index < savedTasks.size()) {
+
+                    String removedTask = savedTasks.get(index);
+                    savedTasks.remove(index);
+
+                    System.out.println(removedTask + " has been removed from pending tasks successfully");
+                }
+                else{
+                    System.out.println("Invalid task number");
+                }
+
+            }
+            else{
+                System.out.println("You have no pending tasks.");
             }
         }
-        else{
-            System.out.println("You have no pending tasks.");
-        }
-
-    }
 
     public static void viewTask(){     // view all pending tasks
 
